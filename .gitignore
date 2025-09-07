@@ -1,3 +1,9 @@
+target/
+.gitattributes
+mvnw
+mvnw.cmd
+.idea
+.mvn/
 # Compiled class file
 *.class
 
