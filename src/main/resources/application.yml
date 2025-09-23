@@ -1,0 +1,24 @@
+server:
+  port: 8081
+
+camel:
+  rest:
+    component: servlet
+    binding-mode: off
+  servlet:
+    mapping:
+      context-path: /*     # ? Now routes mount at root
+
+api:
+  name: employee-api
+  auth:
+    enabled: true
+    header: X-API-Key
+    valid-keys: key1,key2,key3
+  backend:
+    soap-url: http://backend-soap-service/employee
+  transform:
+    request-xslt: classpath:xslt/request-transform.xsl
+    response-xslt: classpath:xslt/response-transform.xsl
+  logging:
+    enabled: true

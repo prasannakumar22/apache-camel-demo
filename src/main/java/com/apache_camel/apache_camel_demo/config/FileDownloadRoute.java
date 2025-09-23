@@ -3,7 +3,7 @@ package com.apache_camel.apache_camel_demo.config;
 import org.apache.camel.builder.RouteBuilder;
 import org.springframework.stereotype.Component;
 
-@Component
+//@Component
 public class FileDownloadRoute extends RouteBuilder {
 
     @Override
