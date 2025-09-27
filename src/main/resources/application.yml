@@ -1,6 +1,7 @@
 server:
   port: 8081
-
+  ssl:
+    client-auth: need
 camel:
   rest:
     component: servlet
@@ -22,3 +23,25 @@ api:
     response-xslt: classpath:xslt/response-transform.xsl
   logging:
     enabled: true
+
+rcps:
+  versionlist:
+    - "1.0"
+    - "2.0"
+  vendorlist:
+    - "vendorA"
+    - "vendorB"
+  vendors:
+    vendorA:
+      destinationService: "VendorA-Service"
+      webservice:
+        format: "POX" # or "SOAP11"
+        timeoutms: 5000
+        APIKey: "abc123"
+      "1.0":
+        query:
+          webservice:
+            url: "https://vendorA.example.com/rcps/query"
+          soapAction: "http://tempuri.org/Query"
+        query.req.transformer: "classpath:xslt/vendorA-1.0-query-req.xsl"
+        query.resp.transformer: "classpath:xslt/vendorA-1.0-query-resp.xsl"
