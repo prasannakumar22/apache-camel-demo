@@ -1,7 +1,7 @@
 server:
   port: 8081
-  ssl:
-    client-auth: need
+#  ssl:
+#    client-auth: need
 camel:
   rest:
     component: servlet
@@ -45,3 +45,20 @@ rcps:
           soapAction: "http://tempuri.org/Query"
         query.req.transformer: "classpath:xslt/vendorA-1.0-query-req.xsl"
         query.resp.transformer: "classpath:xslt/vendorA-1.0-query-resp.xsl"
+
+rxcomws:
+  versions:
+    v1:
+      validation-enabled: true
+      identity-verification-enabled: true
+      endpoint-url: "https://backend.example.com/rxcom/v1"
+      usage-analytics-enabled: false
+      xsd-main-resource-path: "classpath:xsd/v1/RxcomPatientWS.xsd"
+      xsd-state-resource-path: "classpath:xsd/v1/State.xsd"
+    v2:
+      validation-enabled: true
+      identity-verification-enabled: false
+      endpoint-url: "https://backend.example.com/rxcom/v2"
+      usage-analytics-enabled: true
+      xsd-main-resource-path: "classpath:xsd/v2/RxcomPatientWS.xsd"
+      xsd-state-resource-path: "classpath:xsd/v2/State.xsd"

@@ -37,7 +37,9 @@ public class RCPSQueryRoute extends RouteBuilder {
     Make sure your HTTP client passes:
 
     ClientCert-Subject
-    SSLClientCertSubject*/
+    SSLClientCertSubject
+    ARS_PRODUCT_VENDOR_NAME - check where this property is getting for ars product
+    */
 
 
     @Override
@@ -146,8 +148,9 @@ public class RCPSQueryRoute extends RouteBuilder {
                     exchange.getIn().setHeader("ncpdp", ncpdp);
 
                     // Use XSLT
-                    exchange.getContext().createProducerTemplate()
-                            .send("xslt:" + xsltPath + "?contentCache=true", exchange);
+                    //commenting for app startup
+                    //exchange.getContext().createProducerTemplate()
+                         //   .send("xslt:" + xsltPath + "?contentCache=true", exchange);
                 })
 
                 // === 11. Set Transport Headers ===
@@ -227,8 +230,9 @@ public class RCPSQueryRoute extends RouteBuilder {
                         exchange.getIn().setHeader("QueryCity", exchange.getProperty("QueryCity"));
                         exchange.getIn().setHeader("QueryDeaNum", exchange.getProperty("QueryDeaNum"));
 
-                        exchange.getContext().createProducerTemplate()
-                                .send("xslt:" + xsltPath + "?contentCache=true", exchange);
+                        //Commenting for app startup
+                       // exchange.getContext().createProducerTemplate()
+                         //       .send("xslt:" + xsltPath + "?contentCache=true", exchange);
                     }
                 })
 
