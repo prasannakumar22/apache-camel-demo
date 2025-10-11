@@ -2,6 +2,7 @@ package com.rxcom.demo.route;
 
 import com.rxcom.demo.config.RxcomWsConfiguration;
 import com.rxcom.demo.processor.audit.AuditMediatorFactory;
+import com.rxcom.demo.processor.externalApi.BackendCallProcessor;
 import com.rxcom.demo.processor.security.EprOrderSecurityHeaderProcessor;
 import com.rxcom.demo.processor.verification.ArsVerificationProcessor;
 import com.rxcom.demo.processor.verification.ClientIdentityVerificationProcessor;
@@ -31,6 +32,9 @@ public class RxcomPatientWSProcessRoute extends RouteBuilder {
 
     @Autowired
     private RxcomWsConfiguration rxcomWsConfig;
+
+    @Autowired
+    private BackendCallProcessor backendCallProcessor;
 
 
     @Override
@@ -215,6 +219,10 @@ public class RxcomPatientWSProcessRoute extends RouteBuilder {
                 .end() // End of doTry/doCatch block
                 .end() // End of conditional validation block
 
+                // --- Backend Service Call (Using the new processor) ---
+                .log("Initiating backend service call for version: ${exchangeProperty.RXCOM_VERSION}")
+                .process(backendCallProcessor) // Call the new processor
+                .log("Backend service call completed for version: ${exchangeProperty.RXCOM_VERSION}")
 
                 // --- OUT SEQUENCE LOGIC BEGINS HERE ---
                 // Note: In Camel, the OUT sequence logic typically happens *after* the main processing

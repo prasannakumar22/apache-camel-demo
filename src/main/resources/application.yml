@@ -47,6 +47,16 @@ rcps:
         query.resp.transformer: "classpath:xslt/vendorA-1.0-query-resp.xsl"
 
 rxcomws:
+  backend:
+    http:
+      connect-timeout-ms: 10000
+      connection-request-timeout-ms: 10000
+      socket-timeout-ms: 30000 # This is the generic default
+      throw-exception-on-failure: false
+      transfer-exception-on-failure: false
+      http-method: POST
+      max-total-connections: 200
+      default-max-per-route: 20
   versions:
     v1:
       validation-enabled: true

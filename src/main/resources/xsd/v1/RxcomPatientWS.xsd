@@ -1,0 +1,1935 @@
+<!-- Copyright (c) 2009-2015 PDX Inc. All Rights Reserved -->
+<!-- This software contains trade secrets and proprietary information of National Health Systems, Inc., -->
+<!-- and its subsidiaries and affiliates, and use of this software is governed by the terms and conditions -->
+<!-- of the respective licenses, service agreements, and other applicable agreements.  All other uses of -->
+<!-- this software are expressly prohibited. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://ecom.patientws.rxcomws.pdxinc.com/rxcom/"
+    xmlns:state="http://common.rxcomws.pdxinc.com/state"
+	xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+	jaxb:version="2.0"
+    elementFormDefault="unqualified" targetNamespace="http://ecom.patientws.rxcomws.pdxinc.com/rxcom/"
+    version="1.0">
+    
+    <!--<xs:import schemaLocation="EcomSharedPatientWS.xsd" namespace="http://ecom.patientws.rxcomws.pdxinc.com/shared/"/>-->
+    <xs:import schemaLocation="State.xsd" namespace="http://common.rxcomws.pdxinc.com/state"/>
+
+    <xs:annotation>
+        <xs:appinfo>
+		    <!-- Set to true here to generate JAXBElements instead of "plain" objects througout -->
+		    <!-- or set this property in each element if you don't want to apply this globally  -->
+		    <!-- This overrides the jaxb global configuration defined in jaxb.xml -->
+		    <!-- we want this now to determine nill or not passed -->
+     	<jaxb:property generateElementProperty="true" />
+        </xs:appinfo>
+    </xs:annotation>
+
+    <xs:element name="selectTplink" type="tns:selectTplink" />
+    <xs:element name="selectTplinkResponse" type="tns:selectTplinkResponse" />
+    <xs:complexType name="selectTplink">
+        <xs:sequence>
+            <xs:element minOccurs="1" name="rxcomID" type="xs:long" >
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="selectTplinkResponse">
+        <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="unbounded" name="tpLink" type="tns:responseTpLink">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+             </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="responseTpLink">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="level" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="id" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="plan" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="card" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="group" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="altcard" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="relat" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="child" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="student" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="adc" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="nh" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="sc" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="other" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="location" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="special" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="series" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="eligible" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="bchome" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="clinic" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="eligovr" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="bdate" type="xs:date">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="edate" type="xs:date">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="last" type="xs:date">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="employ" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="DeleteTPLink" type="xs:boolean">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="updatePatient" type="tns:updatePatient"/>
+    <xs:element name="updatePatientResponse" type="tns:updatePatientResponse"/>
+    <xs:complexType name="updatePatient">
+        <xs:sequence>
+            <xs:element minOccurs="1" name="rxcomID" type="xs:long">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:choice>
+	            <xs:element name="patient" type="tns:patient"/>
+	            <xs:element name="address" type="tns:address"/>
+	            <xs:element name="email" type="tns:email"/>
+            </xs:choice>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="updatePatientResponse">
+        <xs:sequence>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="updateTplink" type="tns:updateTplink"/>
+    <xs:element name="updateTplinkResponse" type="tns:updateTplinkResponse"/>
+    <xs:complexType name="updateTplink">
+    	<xs:sequence>
+            <xs:element minOccurs="1" name="rxcomID" type="xs:long">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="1" name="tpLink" type="tns:tpLink"/>
+    	</xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="updateTplinkResponse">
+        <xs:sequence/>
+    </xs:complexType>
+    
+    <xs:element name="updateCreditCard" type="tns:updateCreditCard"/>
+    <xs:element name="updateCreditCardResponse" type="tns:updateCreditCardResponse"/>
+    <xs:complexType name="updateCreditCard">
+        <xs:sequence>
+            <xs:element minOccurs="1" name="rxcomID" type="xs:long">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="1" name="creditCard" type="tns:creditCard"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="updateCreditCardResponse">
+        <xs:sequence/>
+    </xs:complexType>
+    
+    <xs:element name="updatePatientPrograms" type="tns:updatePatientPrograms"/>
+    <xs:complexType name="updatePatientPrograms">
+        <xs:sequence>
+            <xs:element minOccurs="1" name="PatientEprID" type="xs:long">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="1" name="programs" type="tns:patientPrograms"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="updatePatientProgramsResponse" type="tns:updatePatientProgramsResponse"/>
+    <xs:complexType name="updatePatientProgramsResponse">
+        <xs:sequence/>
+    </xs:complexType>
+    
+    <xs:element name="selectPatientPrograms" type="tns:selectPatientPrograms" />
+    <xs:complexType name="selectPatientPrograms">
+        <xs:sequence>
+            <xs:element minOccurs="1" name="PatientEprID" type="xs:long" >
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:element name="selectPatientProgramsResponse" type="tns:selectPatientProgramsResponse" />
+    <xs:complexType name="selectPatientProgramsResponse">
+        <xs:sequence>
+            <xs:element minOccurs="1" name="PatientEprID" type="xs:long">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="1" name="programs">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" maxOccurs="unbounded" name="program" type="tns:responsePatientProgramsSelect"/>
+                    </xs:sequence>
+                </xs:complexType>
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+             </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+	
+    <xs:complexType name="responsePatientProgramsSelect">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="programIdentifier" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="patientContactPref" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="optOut" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="addedDate" type="xs:date">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="deactivatedDate" type="xs:date">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="isDeleted" type="xs:string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <jaxb:property generateElementProperty="false" />
+                    </xs:appinfo>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="patient">
+        <xs:sequence>
+            <!-- <xs:element minOccurs="0" name="added" type="xs:date" /> -->
+            <xs:element minOccurs="0" name="animalType" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> When 'patient/recordType' is "0" the patient record is for a human and this field: patient/animalType is absent, or if present is empty. However, when the patient/record is "1" then the patient record is for a non-human animal species, and patient/animal type is used for pets or livestock with veterinary prescriptions . It is a free format field containing a short description  of the animal type, e.g., "dog", "cat", "bird", "snake", "cow", "horse", etc.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="15"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="birth" type="xs:date" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Date patient was born.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="bottle" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Single digit indicating patient bottle ring color preference: "1"(red);  "2"(orange);  "3"(yellow);  "4"(green);  "5"(blue);  "6"(purple).</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:long"/>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="category" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> The patient category code may be linked to a user-defined record in the Quick Text File which provides a short description of the patient category.  May be an upper or lower case character - for example:  "Z"</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="1"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="communicationConsent" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating whether patient has consented to receiving any type of notification.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y">
+            				<xs:annotation>
+            					<xs:documentation> Patient has consented to receiving notifications.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="N">
+            				<xs:annotation>
+            					<xs:documentation> Patient has refused receiving notifications.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="contactEmail" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating whether patient allows to be contacted by email.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="H">
+            				<xs:annotation>
+            					<xs:documentation> Home email.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="W">
+            				<xs:annotation>
+            					<xs:documentation> Work email.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="O">
+            				<xs:annotation>
+            					<xs:documentation> School email.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="D">
+            				<xs:annotation>
+            					<xs:documentation> Do not contact by email.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="contactPhone" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating whether patient allows to be contacted by phone.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="H">
+            				<xs:annotation>
+            					<xs:documentation> Home phone.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="C">
+            				<xs:annotation>
+            					<xs:documentation> Cell phone.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="W">
+            				<xs:annotation>
+            					<xs:documentation> Work phone.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="D">
+            				<xs:annotation>
+            					<xs:documentation> Do not contact by phone.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="contactSms" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating whether patient allows to be contacted by SMS/text message.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="S">
+            				<xs:annotation>
+            					<xs:documentation> SMS/text message contact is allowed.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="D">
+            				<xs:annotation>
+            					<xs:documentation> Do not contact by SMS/text message.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="daw" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating if the DAW code should be defaulted to the patient DAW when filling a prescription: "Y" (Default to patient DAW when filling prescriptions for this patient) "N" or blank  (Do not default to patient DAW when filling prescriptions for this patient)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="dcdate" type="xs:date" nillable="true">
+            	
+            </xs:element>
+            <xs:element minOccurs="0" name="deceased" type="xs:date" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Date patient died.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="discount" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation>Three (3) character code used to identify a PDX/EPS Price/Discount Code</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="3"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="dl" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's driver license number or state issued photographic identification card number</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="15"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="dlState" type="state:stateAbbreviationType" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Two (2) character abbreviaiton of US State, Territoty, or Posession; Canadian province; or Mexican State.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <!-- <xs:element minOccurs="0" name="ehrID" type="xs:long" /> -->
+            <xs:element minOccurs="0" name="firstnm" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's first name</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="20"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <!-- <xs:element minOccurs="0" name="forDat" type="xs:string" /> -->
+            <xs:element minOccurs="0" name="group" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation>In PDX Retail the patient group code may be linked to a user-defined record in the Quick Text File which provides a short description of the patient group: similar to 'patient/category'. Blank, or value selected from list defined by system administrator.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="1"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="height" nillable="true">
+            	<xs:annotation>
+					<xs:documentation> 'patient/weight' may be either metric (cm.) or English (inches) measure depending upon the value of 'patient/metric': if = "Y" then metric else English.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:decimal">
+            			<xs:fractionDigits value="4"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="label" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Label code indicating the label type that should be used when printing a label for a patient, for example "DX2".  Note this is not used by EPS.  It is kept EHR reasons. Code must correspond to a label that is installed on the system.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="3"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="lang" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient language code: ISO-639-1 subset.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="en">
+            				<xs:annotation>
+            					<xs:documentation> English</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="es">
+            				<xs:annotation>
+            					<xs:documentation> Spanish</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="fr">
+            				<xs:annotation>
+            					<xs:documentation> French</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="last" type="xs:date" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Date of last time pharmacy ran a MES (Medical Expense Report) for patient.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="lastnm" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's last name.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="25"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="loyaltyCardNumber" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Loyalty card number.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="50"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="majority" type="xs:date" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Date on which patient has or will become adult: no longer be a minor.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="marital" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's marital status.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="M">
+            				<xs:annotation>
+            					<xs:documentation> Married.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="S">
+            				<xs:annotation>
+            					<xs:documentation> Single.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="O">
+            				<xs:annotation>
+            					<xs:documentation> Other.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="medrec" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Medical Record Number: patient chart number.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="15"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="metric" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation>Flag indicating if patient weight is measured in kilograms or pounds and patient height is measured in centimeters or inches: "Y" (Height/Weight measured in cm./kg., respectively); "N" (Weight measured in in./lb., respectively): default value</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="midnm" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's middle name.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="20"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="multiBirth" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Number of children including patient that were born of the same mother at the same time: blank or "1" = patient is not a multiple birth: default value; 2 = Twin; 3 = Triplet ; 4 = Quadruplet ; 5 = Quintuplet ; 6 = Sextuplet; 7 = Septuplet; 8 = Octuplet; 9 = Nonuplet.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="1"/>
+            			<xs:pattern value="[1-9]{1,1}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="noAutomatedCalls" type="xs:boolean" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating whether patient wants to receive automated calls: "true" = No automated calls "false" or blank = Automated calls allowed</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="noCf" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient preference: Flag indicating if prescriptions for a patient may be sent to Central Fill: "Y" = Disallow central fill prescriptions for patient "N" or blank (Allow central fill prescriptions for patient.)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="noCply" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Compliance monitoring not required: "Y" (No patient compliance monitoring for patient: default value); "N" or blank = Perform patient compliance monitoring for patient.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="noPayReqd" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating no payment required.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="noPrefill" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating if prescriptions for a patient may be auto-filled. "Y" (Disable auto-fill  for patient); "N" or blank  (Allow auto-fill for patient ): default value.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="noRefPref" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient preference: Instructions indicating the actions to take when a prescription that is being auto-filled has no refills remaining or is expired: "D" (Call Doctor for authorization to refill); "P" (Notify patient (will not refill)); "N"  (Do not auto-fill); Blank (Use store defaults.)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="D"/>
+            			<xs:enumeration value="P"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="noTran" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating if auto-transfer of prescriptions is allowed for this patient: "Y" (Disallow auto transfer of prescriptions for patient); "N" or blank (Allow auto transfer of prescriptions for patient.)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="nsc" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient preference: : Patient safety cap flag:"N" (Do not use safety caps: use easy off caps); "Y" or blank (Use safety caps): default value.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="numLabs" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Total number of labels to print each time a label is printed for this patient. Must be a numeric value between the numbers of 0 and 9 (inclusive); "0" and "1" both signify print one (1) label.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="1"/>
+            			<xs:pattern value="[0-9]{1,1}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="omitDur" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating if DUR checking should be omitted for a patient. "Y" (Omit DUR checking); "N" or blank (Do not omit DUR checking).</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="otc" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Unique code identifying the price code record that should be used when pricing over the counter prescriptions for a patient.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="3"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="partCII" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating if patient is allowed to receive partial fills on a schedule II drug "Y" (Allow patient to receive partial fills on a schedule II drug);  "N" (Do not allow patient to receive partial fills on a schedule II drug).</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="pnmDoNotContact" type="xs:boolean" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating whether patient wants receive notifications via Patient Notification Manager: "true" = Do not send notifications "false" or blank = Send notifications</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="poBox" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient address is Post Office Box flag.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="prCode" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Unique code identifying the price code to be used when pricing prescriptions for this patient.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="3"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="profession" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's profession, e.g., "DDS", "MD", etc.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="6"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="puela" type="xs:boolean" nillable="true">
+            </xs:element>
+            <xs:element minOccurs="0" name="race" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's ethnic demographic.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="A">
+            				<xs:annotation>
+            					<xs:documentation> Asian descent.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="B">
+            				<xs:annotation>
+            					<xs:documentation> African descent.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="H">
+            				<xs:annotation>
+            					<xs:documentation> Hispanic descent.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="I">
+            				<xs:annotation>
+            					<xs:documentation> Native American Indian.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="O">
+            				<xs:annotation>
+            					<xs:documentation> Other ethnic group.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="W">
+            				<xs:annotation>
+            					<xs:documentation> European descent: Caucasian.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="recordType" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient record type distinguishes patient records for human patients from non-human patient, and institutions for which PDX Retail fills doctors orders,such as nursing homes.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:decimal">
+            			<xs:enumeration value="0">
+            				<xs:annotation>
+            					<xs:documentation> Human patient.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="1">
+            				<xs:annotation>
+            					<xs:documentation> Non-human patient: animal.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="2">
+            				<xs:annotation>
+            					<xs:documentation> Office: institutionalized patient.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+          <!--  <xs:element minOccurs="0" name="rxcomChgdDate" type="xs:dateTime" /> -->
+          <!--  <xs:element minOccurs="0" name="rxcomID" type="xs:long" /> -->
+            <xs:element minOccurs="0" name="sex" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's gender.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="U">
+            				<xs:annotation>
+            					<xs:documentation> Unknown.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="M">
+            				<xs:annotation>
+            					<xs:documentation> Male.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="F">
+            				<xs:annotation>
+            					<xs:documentation> Female.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="ssn" nillable="true" >
+            	<xs:annotation>
+            		<xs:documentation> Patient social security number.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="15"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="subGroup" nillable="true" >
+            	<xs:annotation>
+            		<xs:documentation> The patient sub-group code may be linked to a user-defined record in the Quick Text File which provides a short description of the patient category.  May be an upper or lowercase character. 
+Example:  "y".</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="1"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="surname" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient's generationa suffix, e.g., Sr., JR., III, IV, etc.; not the patient's alst name</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="6"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="tax" nillable="true" >
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating whether this patient's prescriptions are taxable.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="weight" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> 'patient/weight' may be either metric (kg) or English (lb) measure depending upon the value of 'patient/metric': if = "Y" then metric else English</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:decimal">
+            			<xs:fractionDigits value="4"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            
+        </xs:sequence>
+    </xs:complexType>
+        
+    <xs:complexType name="address">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="addressType" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Value that represents the type of address record.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:int">
+            			<xs:pattern value="[0-9]{1,1}"/>
+            			<xs:enumeration value="0">
+            				<xs:annotation>
+            					<xs:documentation> Not Specified.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="1">
+            				<xs:annotation>
+            					<xs:documentation> Home.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="2">
+            				<xs:annotation>
+            					<xs:documentation> Second Home.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="3">
+            				<xs:annotation>
+            					<xs:documentation> Work.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="4">
+            				<xs:annotation>
+            					<xs:documentation> Vacation.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="5">
+            				<xs:annotation>
+            					<xs:documentation> Temporary.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="address" nillable="false">
+            	<xs:annotation>
+            		<xs:documentation> First line of street address or P.O. Box.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="255"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="address2" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Second line of street address.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="255"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="city" nillable="false">
+            	<xs:annotation>
+            		<xs:documentation> City name.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="40"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="state" type="state:stateAbbreviationType" nillable="false">
+            	<xs:annotation>
+            		<xs:documentation> Two (2) character abbreviation of US State, Territory, or Posession; Canadian province; or Mexican State.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="1" name="zip" nillable="false" >
+            	<xs:annotation>
+            		<xs:documentation> US ZIP, US ZIP+4, Canadian postal code, or Mexican postal code.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="15"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="country" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Country code.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="4"/>
+            			<xs:enumeration value="US">
+            				<xs:annotation>
+            					<xs:documentation> United States: default value.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="CA">
+            				<xs:annotation>
+            					<xs:documentation> Canada.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="MX">
+            				<xs:annotation>
+            					<xs:documentation> Mexico.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="homePhone" nillable="true" type="tns:telephone" >
+            	<xs:annotation>
+            		<xs:documentation> Home Telephone.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="workPhone" nillable="true" type="tns:telephone" >
+            	<xs:annotation>
+            		<xs:documentation> Work Telephone.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="poBox" nillable="true" >
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating if this address is a PO Box or not: "Y" (Address is a post office box); "N" or null ( Address is not a post office box): default value</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="deactDate" nillable="true" type="xs:date" >
+            	<xs:annotation>
+            		<xs:documentation> Date address record was deactivated.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="startDate" nillable="true" type="xs:date" >
+            	<xs:annotation>
+            		<xs:documentation> Starting date of address.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>            
+            <xs:element minOccurs="0" name="endDate" nillable="true" type="xs:date" >
+            	<xs:annotation>
+            		<xs:documentation> Ending date of address.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="added" nillable="true" type="xs:date">
+            	<xs:annotation>
+            		<xs:documentation> Date address record was added.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="updated" nillable="true" type="xs:date" >
+            	<xs:annotation>
+            		<xs:documentation> Date address record was last updated.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="addressVeriOver" nillable="true" type="xs:boolean">
+            	<xs:annotation>
+            		<xs:documentation> Address verification override.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="telephone">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="areaCode" nillable="true" >
+            	<xs:annotation>
+            		<xs:documentation> Area code.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="3"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="phoneNumber" nillable="true" >
+            	<xs:annotation>
+            		<xs:documentation> Phone number.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="7"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="email">
+        <xs:sequence>
+        	<xs:element minOccurs="0" name="location" nillable="true" >
+        		<xs:annotation>
+ 		           <xs:documentation> eMail location/use type.</xs:documentation>
+        		</xs:annotation>
+        		<xs:simpleType>
+	        		<xs:restriction base="xs:string">
+	            		<xs:maxLength value="1"/>
+	            		<xs:enumeration value="0">
+	            			<xs:annotation>
+	            				<xs:documentation> Home.</xs:documentation>
+	            			</xs:annotation>
+	            		</xs:enumeration>
+	            		<xs:enumeration value="1">
+	            			<xs:annotation>
+	            				<xs:documentation> Work.</xs:documentation>
+	            			</xs:annotation>
+	            		</xs:enumeration>
+	            		<xs:enumeration value="2">
+	            			<xs:annotation>
+	            				<xs:documentation> School.</xs:documentation>
+	            			</xs:annotation>
+	            		</xs:enumeration>
+        			</xs:restriction>
+        		</xs:simpleType>
+        	</xs:element>
+            <xs:element minOccurs="0" name="inactive" nillable="true" >
+            	<xs:annotation>
+            		<xs:documentation> eMail inactive flag. Is email inactive? “Y” (email is inactive); “N” (email is active)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+        	<xs:element minOccurs="1" name="email" nillable="false" >
+        		<xs:annotation>
+ 		           <xs:documentation> eMail address value.</xs:documentation>
+        		</xs:annotation>
+        		<xs:simpleType>
+	        		<xs:restriction base="xs:string">
+	            		<xs:maxLength value="120"/>
+	            		<xs:pattern value=".*@.*"/>
+	        		</xs:restriction>
+        		</xs:simpleType>
+        	</xs:element>
+        	<xs:element minOccurs="0" name="lastupd" nillable="true" type="xs:date" >
+            	<xs:annotation>
+            		<xs:documentation> eMail address last updated.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="deleteEmail" nillable="true" type="xs:boolean">
+            	<xs:annotation>
+            		<xs:documentation> Delete eMail address record flag.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+		</xs:sequence>
+	</xs:complexType>    
+
+    <xs:complexType name="tpLink">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="level" nillable="false" >
+            	<xs:annotation>
+            		<xs:documentation> Billing sequence number: "01" (primary), "02" (secondary), "03" (tertiary), etc.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="3"/>
+            			<xs:pattern value="[0-9]{1,3}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element> 
+            <xs:element minOccurs="1" name="id" nillable="false">
+            	<xs:annotation>
+            		<xs:documentation>Third party prescription benefit plan carrier code</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+                        <xs:maxLength value="10"/>
+                        <xs:pattern value="[a-zA-Z0-9]{1,10}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="plan" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Third party prescription benefit plan number/code</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="15"/>
+            			<xs:pattern value="[a-zA-Z0-9]{1,15}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>            
+            <xs:element minOccurs="1" name="card" nillable="false">
+            	<xs:annotation>
+            		<xs:documentation> Third party prescription benefit plan subscriber account identification number.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="20"/>
+            			<xs:pattern value="[a-zA-Z0-9]{1,20}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="group" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Third party prescription benefit plan group number/code:</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="15"/>
+            			<xs:pattern value="[a-zA-Z0-9]{1,15}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="altcard" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Alternate card number: </xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="20"/>
+            			<xs:pattern value="[a-zA-Z0-9]{1,20}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="relat" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Relationship of patient to third party precription benefit plan subscriber/card holder.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="1"/>
+            			<xs:enumeration value="0">
+            				<xs:annotation>
+            					<xs:documentation>'Not Specified' - USA; 'Card holder' - Canada.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="1">
+            				<xs:annotation>
+            					<xs:documentation>'Card holder/self' - USA; 'Spouse' - Canada.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="2">
+            				<xs:annotation>
+            					<xs:documentation>'Spouse' - USA; 'Child-Underage' - Canada.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="3">
+            				<xs:annotation>
+            					<xs:documentation>'Child' - USA; 'Child-Overage' - Canada.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="4">
+            				<xs:annotation>
+            					<xs:documentation>'Other' - USA; 'Disabled dependent' - Canada.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="5">
+            				<xs:annotation>
+            					<xs:documentation> not-defined - USA; 'Dependent student' - Canada.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="9">
+            				<xs:annotation>
+            					<xs:documentation> not-defined - USA; 'Not known' - Canada.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			            			            			            			            			            			            			
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="child" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Dependent number or child code, e.g. "01".</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="3"/>
+            			<xs:pattern value="[0-9]{1,3}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="student" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Flag indicating that patient is a dependent student" "Y" (yes, patient is dependent student); "N" (no, patient is not a dependent student.)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="adc" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient is eligle for ADC (Aide to dependent children): "Y" (yes, patient is eligible fpor ADC); "N" (no, patient is not eligible for ADC)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>            			
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="nh" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Nursing home patient: "Y" (yes, patient is in nursing home); "N" (patient is not in nursing home.)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>            			
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="sc" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Senior citizen: "Y" (yes, patient is a senior citizen); "N" (no, patient is not a senior citizen)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>            			
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="other" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation>Other insurance pricing rules: "Y" (Other insurnace pricing and fees apply); "N" (Other insurance pricing and fees do not apply.)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>            			
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="location" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient location: "00" (Not Specified), "01" (Home), "02" (Intermediate Care), "03" (Nursing Home), "04" (Long Term/Extended Care), "05" 9Rest Home), "06" (Boarding Home), "07" (Skilled Care Facility), "08" (Sub-Acute Care Facility), "09" (Acute Care Facility), "10" (Outpatient: default value), "11" (Hospice)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="00">
+            				<xs:annotation>
+            					<xs:documentation> Not Specified.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="01">
+            				<xs:annotation>
+            					<xs:documentation> Home.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="02">
+            				<xs:annotation>
+            					<xs:documentation> Intermediate Care.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="03">
+            				<xs:annotation>
+            					<xs:documentation> Nursing Home.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="04">
+            				<xs:annotation>
+            					<xs:documentation> Long Term/Extended Care.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="05">
+            				<xs:annotation>
+            					<xs:documentation> Rest Home.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="06">
+            				<xs:annotation>
+            					<xs:documentation> Boarding Home</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="07">
+            				<xs:annotation>
+            					<xs:documentation> Skilled Care Facility.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="08">
+            				<xs:annotation>
+            					<xs:documentation> Sub-Acute Care Facility.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="09">
+            				<xs:annotation>
+            					<xs:documentation> Acute Care Facility.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="10">
+            				<xs:annotation>
+            					<xs:documentation> Outpatient.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="11">
+            				<xs:annotation>
+            					<xs:documentation> Hospice.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="special" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Special benefits code: specific to each individual third party plan.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="1"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="series" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> "S" (Single); "F" (Family); "X" (Retired)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="S"/>
+            			<xs:enumeration value="F"/>
+            			<xs:enumeration value="X"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="eligible" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Patient eligibility for third party prescription benefit plan" "Y" (yes, patietnis eligible); "N" (no, patient is not eligible); "W" (warning, warn user tha third party record is not eligible when filling prescriptions.)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="Y"/>
+            			<xs:enumeration value="N"/>
+            			<xs:enumeration value="W"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="bchome" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Blue Cross home plan identification code.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="20"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="clinic" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Clinic identification number/code.</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:maxLength value="10"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="eligovr" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Eligibility override or clarification code: NCPDP Code values: "0" (Not Specified), "1" (No Override), "2" (Override), "3" (Full time student), "4" (Disabled dependent), "5" (Dependent parent), "6" (Significant other); Non-NCPDP Codes: "E" (Employed), "P" (Part time student.)</xs:documentation>
+            	</xs:annotation>
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+            			<xs:enumeration value="0">
+            				<xs:annotation>
+            					<xs:documentation> Not specified.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="1">
+            				<xs:annotation>
+            					<xs:documentation> No override.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="2">
+            				<xs:annotation>
+            					<xs:documentation> Override.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="3">
+            				<xs:annotation>
+            					<xs:documentation> Full time student.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="4">
+            				<xs:annotation>
+            					<xs:documentation> Disabled dependent.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="5">
+            				<xs:annotation>
+            					<xs:documentation> Dependent parent.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="6">
+            				<xs:annotation>
+            					<xs:documentation> Significant other.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="E">
+            				<xs:annotation>
+            					<xs:documentation> Employed.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            			<xs:enumeration value="P">
+            				<xs:annotation>
+            					<xs:documentation> Part time student.</xs:documentation>
+            				</xs:annotation>
+            			</xs:enumeration>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="bdate" type="xs:date" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Begin Date for benefits using this third party prescription benefit plan.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="edate" type="xs:date" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> End Date for benefits using this third party prescription benefit plan.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="last" type="xs:date" nillable="true">
+            	<xs:annotation>
+            		<xs:documentation> Date pharmacy last updated this record.</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="employ" nillable="true">
+            	<xs:simpleType>
+            		<xs:restriction base="xs:string">
+                        <xs:maxLength value="30"/>
+                        <xs:pattern value="[a-zA-Z0-9]{1,30}"/>
+            		</xs:restriction>
+            	</xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="DeleteTPLink" type="xs:boolean" nillable="false">
+            	<xs:annotation>
+            		<xs:documentation> "true" (mark this TP Link record for deletion/deactivation); "false" (do not mark this TP Link record for deletion/deactivation.)</xs:documentation>
+            	</xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>    
+
+    <xs:complexType name="creditCard">
+        <xs:sequence>
+            <xs:element minOccurs="1" name="sequencenumber" nillable="false">
+                <xs:annotation>
+                    <xs:documentation> Sequence number: "1" (primary), "2" (secondary), "3" (tertiary), etc.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:long">
+                        <xs:minInclusive value="1"/>
+                        <xs:maxInclusive value="999"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="cardType" nillable="true">
+                <xs:annotation>
+                    <xs:documentation> Brand of credit card.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:long">
+                        <xs:enumeration value="0">
+                            <xs:annotation>
+                                <xs:documentation> Not Specified</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="1">
+                            <xs:annotation>
+                                <xs:documentation> Master Card</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="2">
+                            <xs:annotation>
+                                <xs:documentation> Visa</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="3">
+                            <xs:annotation>
+                                <xs:documentation> American Express</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="4">
+                            <xs:annotation>
+                                <xs:documentation> Discover</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="5">
+                            <xs:annotation>
+                                <xs:documentation> Private Label</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="6">
+                            <xs:annotation>
+                                <xs:documentation> Diner's Club</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="7">
+                            <xs:annotation>
+                                <xs:documentation> Master Card HSA</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="8">
+                            <xs:annotation>
+                                <xs:documentation> Visa HSA</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="expirationDate" nillable="false">
+                <xs:annotation>
+                    <xs:documentation> Month and year the credit card expires.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="17"/>
+                        <xs:pattern value="[0-9]"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="name" nillable="false">
+                <xs:annotation>
+                    <xs:documentation> Name of credit card holder.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="64"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="address" nillable="false">
+                <xs:annotation>
+                    <xs:documentation> Billing address of the credit card.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="64"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="zipCode" nillable="false">
+                <xs:annotation>
+                    <xs:documentation> Billing zip code of the credit card.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="24"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="discontinueDate" type="xs:date" nillable="true">
+                <xs:annotation>
+                    <xs:documentation> Date to discontinue use of this credit card.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="deactivateDate" type="xs:date" nillable="true">
+                <xs:annotation>
+                    <xs:documentation> Date credit card was deactivated.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="autoPayLimit" nillable="true">
+                <xs:annotation>
+                    <xs:documentation> Maximum amount to be charged to this card per month.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:decimal">
+                        <xs:fractionDigits value="2"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="lastFourDigits" nillable="false">
+                <xs:annotation>
+                    <xs:documentation> Last four digits of the credit card number.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="4"/>
+                        <xs:pattern value="[0-9]{4}"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="tokenNumber" nillable="false">
+                <xs:annotation>
+                    <xs:documentation> Generated token number associated with this credit card.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="100"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="paymentProcessorType" nillable="false">
+                <xs:annotation>
+                    <xs:documentation> Payment processor setup was used to tokenize this credit card.</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:long">
+                        <xs:enumeration value="0">
+                            <xs:annotation>
+                                <xs:documentation> Element/Vantiv</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="1">
+                            <xs:annotation>
+                                <xs:documentation> EPS</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="patientPrograms">
+        <xs:sequence>
+            <xs:element minOccurs="1" maxOccurs="unbounded" name="program" type="tns:patientProgram"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="patientProgram">
+        <xs:sequence>
+            <xs:element minOccurs="1" name="programIdentifier" nillable="false">
+                <xs:annotation>
+                    <xs:documentation>Program Identifier</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:long"/>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="1" name="patientContactPref" nillable="false">
+                <xs:annotation>
+                    <xs:documentation>Comma separated list of patient contact preferences</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="01">
+                            <xs:annotation>
+                                <xs:documentation>SMS (Text Messaging)</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="02">
+                            <xs:annotation>
+                                <xs:documentation>Phone</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="03">
+                            <xs:annotation>
+                                <xs:documentation>Phone (Mobile)</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="04">
+                            <xs:annotation>
+                                <xs:documentation>Phone (Home)</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="05">
+                            <xs:annotation>
+                                <xs:documentation>Phone (Work)</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="06">
+                            <xs:annotation>
+                                <xs:documentation>Email</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element minOccurs="0" name="optOut" nillable="false">
+                <xs:annotation>
+                    <xs:documentation>Patient option to opt out of this program</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="Y">
+                            <xs:annotation>
+                                <xs:documentation>Patient opts out of this program</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="N">
+                            <xs:annotation>
+                                <xs:documentation>Patient does not opt out of this program</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="D">
+                            <xs:annotation>
+                                <xs:documentation>Patient has chosen Do Not Contact for this program</xs:documentation>
+                            </xs:annotation>
+                        </xs:enumeration>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

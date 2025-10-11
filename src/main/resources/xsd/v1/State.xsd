@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2009-2015 PDX Inc. All Rights Reserved -->
+<!-- This software contains trade secrets and proprietary information of National Health Systems, Inc., -->
+<!-- and its subsidiaries and affiliates, and use of this software is governed by the terms and conditions -->
+<!-- of the respective licenses, service agreements, and other applicable agreements.  All other uses of -->
+<!-- this software are expressly prohibited. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://common.rxcomws.pdxinc.com/state"
+           elementFormDefault="unqualified">
+    <xs:simpleType name="stateAbbreviationType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="AL"/>
+            <xs:enumeration value="AK"/>
+            <xs:enumeration value="AS"/>
+            <xs:enumeration value="AZ"/>
+            <xs:enumeration value="AR"/>
+            <xs:enumeration value="CA"/>
+            <xs:enumeration value="CO"/>
+            <xs:enumeration value="CT"/>
+            <xs:enumeration value="DE"/>
+            <xs:enumeration value="DC"/>
+            <xs:enumeration value="FM"/>
+            <xs:enumeration value="FL"/>
+            <xs:enumeration value="GA"/>
+            <xs:enumeration value="GU"/>
+            <xs:enumeration value="HI"/>
+            <xs:enumeration value="ID"/>
+            <xs:enumeration value="IL"/>
+            <xs:enumeration value="IN"/>
+            <xs:enumeration value="IA"/>
+            <xs:enumeration value="KS"/>
+            <xs:enumeration value="KY"/>
+            <xs:enumeration value="LA"/>
+            <xs:enumeration value="ME"/>
+            <xs:enumeration value="MH"/>
+            <xs:enumeration value="MD"/>
+            <xs:enumeration value="MA"/>
+            <xs:enumeration value="MI"/>
+            <xs:enumeration value="MN"/>
+            <xs:enumeration value="MS"/>
+            <xs:enumeration value="MO"/>
+            <xs:enumeration value="MT"/>
+            <xs:enumeration value="NE"/>
+            <xs:enumeration value="NV"/>
+            <xs:enumeration value="NH"/>
+            <xs:enumeration value="NJ"/>
+            <xs:enumeration value="NM"/>
+            <xs:enumeration value="NY"/>
+            <xs:enumeration value="NC"/>
+            <xs:enumeration value="ND"/>
+            <xs:enumeration value="MP"/>
+            <xs:enumeration value="OH"/>
+            <xs:enumeration value="OK"/>
+            <xs:enumeration value="OR"/>
+            <xs:enumeration value="PW"/>
+            <xs:enumeration value="PA"/>
+            <xs:enumeration value="PR"/>
+            <xs:enumeration value="RI"/>
+            <xs:enumeration value="SC"/>
+            <xs:enumeration value="SD"/>
+            <xs:enumeration value="TN"/>
+            <xs:enumeration value="TX"/>
+            <xs:enumeration value="UT"/>
+            <xs:enumeration value="VT"/>
+            <xs:enumeration value="VI"/>
+            <xs:enumeration value="VA"/>
+            <xs:enumeration value="WA"/>
+            <xs:enumeration value="WV"/>
+            <xs:enumeration value="WI"/>
+            <xs:enumeration value="WY"/>
+            <xs:enumeration value="AB"/>
+            <xs:enumeration value="BC"/>
+            <xs:enumeration value="MB"/>
+            <xs:enumeration value="NB"/>
+            <xs:enumeration value="NL"/>
+            <xs:enumeration value="NT"/>
+            <xs:enumeration value="NS"/>
+            <xs:enumeration value="NU"/>
+            <xs:enumeration value="ON"/>
+            <xs:enumeration value="PE"/>
+            <xs:enumeration value="QC"/>
+            <xs:enumeration value="SK"/>
+            <xs:enumeration value="YT"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>
