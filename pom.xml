@@ -2,10 +2,17 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-	<parent>
+	<!--<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.4.2</version>
+		<relativePath/>
+	</parent>-->
+
+	<parent>
+		<groupId>com.example</groupId>
+		<artifactId>custom-spring-boot-parent</artifactId>
+		<version>1.0.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.apache-camel</groupId>
@@ -30,25 +37,28 @@
 		<java.version>23</java.version>
 	</properties>
 	<dependencies>
-		<dependency>
+			<dependency>
+                <groupId>com.example</groupId>
+                <artifactId>my-company-logging-starter</artifactId>
+                <version>1.0.0</version>
+            </dependency>
+
+		<!--<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-starter-web</artifactId>
 			</dependency>
-<!-- Apache Camel Spring Boot Starter -->
 		<dependency>
 			<groupId>org.apache.camel.springboot</groupId>
 			<artifactId>camel-spring-boot-starter</artifactId>
 			<version>4.0.0</version>
 		</dependency>
 
-		<!-- Camel HTTP Component for downloading files -->
 		<dependency>
 			<groupId>org.apache.camel.springboot</groupId>
 			<artifactId>camel-http-starter</artifactId>
 			<version>4.0.0</version>
 		</dependency>
 
-		<!-- Camel File Component for saving files -->
 		<dependency>
 			<groupId>org.apache.camel.springboot</groupId>
 			<artifactId>camel-file-starter</artifactId>
@@ -70,7 +80,7 @@
 			<groupId>org.apache.camel.springboot</groupId>
 			<artifactId>camel-jackson-starter</artifactId>
 			<version>4.0.0</version>
-		</dependency>
+		</dependency>-->
 	</dependencies>
 
 	<build>

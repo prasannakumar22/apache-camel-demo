@@ -8,7 +8,7 @@ camel:
     binding-mode: off
   servlet:
     mapping:
-      context-path: /*     # ? Now routes mount at root
+      context-path: /camel-api/*     # ? Now routes mount at root
 
 api:
   name: employee-api
